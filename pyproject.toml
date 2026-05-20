@@ -1,0 +1,30 @@
+[project]
+name = "kalshi-market-toolkit"
+version = "0.1.0"
+description = "Kalshi prediction-market data toolkit and a crypto-market calibration trading bot"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+# Core dependencies — needed by the fetcher, the analysis, and the bot.
+dependencies = [
+    "requests>=2.31",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+# Only needed for the optional 3D calibration surface in process_markets.py
+# (PLOT_3D_CALIBRATION = True). Install with:  uv sync --extra plots3d
+plots3d = [
+    "plotly>=5.18",
+    "kaleido>=0.2.1",
+    "scipy>=1.11",
+]
+
+[tool.uv]
+# This repo is a collection of scripts, not an installable library — tell uv
+# to build a dependency environment only, without packaging the project itself.
+package = false
